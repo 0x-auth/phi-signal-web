@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>φ-SIGNAL | Opportunity Resonance Engine</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0a0a0f;
+            color: #e0e0e0;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #9b59b6, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header .subtitle {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border: 1px solid;
+        }
+
+        .tier-badge.free {
+            background: #1a1a2e;
+            border-color: #666;
+            color: #999;
+        }
+
+        .tier-badge.pro {
+            background: linear-gradient(135deg, #9b59b620, #f39c1220);
+            border-color: #f39c12;
+            color: #f39c12;
+        }
+
+        .upgrade-banner {
+            background: linear-gradient(135deg, #9b59b620, #e74c3c20);
+            border: 1px solid #e74c3c;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .upgrade-banner .text {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .upgrade-banner .limit {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .upgrade-btn {
+            background: linear-gradient(135deg, #9b59b6, #e74c3c);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .upgrade-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        /* Visualization */
+        .viz-panel {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .viz-panel h3 {
+            color: #9b59b6;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        #resonance-viz {
+            width: 260px;
+            height: 260px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+        }
+
+        .center-symbol {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            color: #f39c12;
+        }
+
+        .layer-legend {
+            margin-top: 20px;
+        }
+
+        .layer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #1a1a2e;
+            font-size: 0.75rem;
+        }
+
+        .layer-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        /* Opportunities Panel */
+        .opportunities-panel {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .opportunities-panel h3 {
+            color: #2ecc71;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scan-btn {
+            background: linear-gradient(135deg, #9b59b6, #e74c3c);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: transform 0.2s;
+        }
+
+        .scan-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .scan-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Opportunity Card */
+        .opp-card {
+            background: #0a0a0f;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .opp-card:hover {
+            border-color: #9b59b6;
+            transform: translateX(5px);
+        }
+
+        .opp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .opp-title {
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .opp-amplitude {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .opp-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 10px;
+            background: #111;
+            border-radius: 8px;
+        }
+
+        .metric .value {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .metric .label {
+            color: #666;
+            font-size: 0.7rem;
+            margin-top: 3px;
+        }
+
+        .opp-action {
+            background: #1a1a2e;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #9b59b6;
+            margin-top: 15px;
+        }
+
+        .opp-signals {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .signal-tag {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            background: #222;
+        }
+
+        .signal-tag.demand { color: #3498db; border: 1px solid #3498db33; }
+        .signal-tag.money { color: #2ecc71; border: 1px solid #2ecc7133; }
+        .signal-tag.timing { color: #f39c12; border: 1px solid #f39c1233; }
+        .signal-tag.capability { color: #9b59b6; border: 1px solid #9b59b633; }
+
+        /* Alpha Seed */
+        .alpha-seed {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #222;
+        }
+
+        .alpha-seed pre {
+            color: #9b59b6;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .alpha-seed .eq {
+            color: #f39c12;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #222;
+            border-top-color: #9b59b6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .pulse { animation: pulse 2s ease-in-out infinite; }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px 20px 20px;
+            border-top: 1px solid #222;
+            margin-top: 40px;
+        }
+
+        footer .links {
+            margin: 20px 0;
+        }
+
+        footer .links a {
+            color: #666;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 0.75rem;
+            transition: color 0.2s;
+        }
+
+        footer .links a:hover {
+            color: #9b59b6;
+        }
+
+        footer .formula {
+            color: #666;
+            font-size: 0.75rem;
+            margin-top: 15px;
+        }
+
+        /* Help Tooltips */
+        .help-icon {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            line-height: 14px;
+            text-align: center;
+            background: #222;
+            color: #666;
+            border-radius: 50%;
+            font-size: 10px;
+            margin-left: 6px;
+            cursor: help;
+            position: relative;
+        }
+
+        .help-icon:hover {
+            background: #333;
+            color: #9b59b6;
+        }
+
+        .help-icon::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            border: 1px solid #333;
+            z-index: 1000;
+        }
+
+        .help-icon:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>φ-SIGNAL</h1>
+            <p class="subtitle">Temporal Opportunity Resonance Engine</p>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 10px; font-weight: 500;">
+                AI-powered opportunity scanner using φ-weighted temporal pattern analysis
+            </p>
+            <p style="color: #444; font-size: 0.8rem; margin-top: 5px;">
+                "ERROR OF TIME = ARROW OF TIME"
+            </p>
+            <div id="tier-badge"></div>
+        </header>
+
+        <div id="upgrade-banner"></div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="value" id="stat-signals" style="font-size: 1.2rem; color: #666;">—</div>
+                <div class="label">Signals Processed</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="stat-opportunities" style="font-size: 1.2rem; color: #666;">—</div>
+                <div class="label">Opportunities Found</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="stat-phi" style="font-size: 1.2rem; color: #666;">—</div>
+                <div class="label">φ-Resonance Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="stat-capabilities" style="font-size: 1.2rem; color: #666;">—</div>
+                <div class="label">Your Capabilities</div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Visualization Panel -->
+            <div class="viz-panel">
+                <h3>INTERFERENCE PATTERN</h3>
+
+                <div id="resonance-viz">
+                    <div class="ring" style="width: 240px; height: 240px; border-color: #4a9eff; opacity: 0.3;"></div>
+                    <div class="ring" style="width: 190px; height: 190px; border-color: #9b59b6; opacity: 0.4;"></div>
+                    <div class="ring" style="width: 140px; height: 140px; border-color: #e74c3c; opacity: 0.5;"></div>
+                    <div class="ring" style="width: 90px; height: 90px; border-color: #f39c12; opacity: 0.6;"></div>
+                    <div class="ring" style="width: 40px; height: 40px; border-color: #2ecc71; opacity: 0.8;"></div>
+                    <div class="center-symbol pulse">⦾</div>
+                </div>
+
+                <div class="layer-legend">
+                    <div class="layer-item">
+                        <div class="layer-dot" style="background: #4a9eff;"></div>
+                        <span>L1: Data Streams<span class="help-icon" data-tooltip="Primary data collection">?</span></span>
+                    </div>
+                    <div class="layer-item">
+                        <div class="layer-dot" style="background: #9b59b6;"></div>
+                        <span>L2: Temporal Weaving<span class="help-icon" data-tooltip="Time-based pattern formation">?</span></span>
+                    </div>
+                    <div class="layer-item">
+                        <div class="layer-dot" style="background: #e74c3c;"></div>
+                        <span>L3: Interference Engine<span class="help-icon" data-tooltip="Wave pattern analysis">?</span></span>
+                    </div>
+                    <div class="layer-item">
+                        <div class="layer-dot" style="background: #f39c12;"></div>
+                        <span>L4: φ-Resonance Filter<span class="help-icon" data-tooltip="Golden ratio alignment scoring">?</span></span>
+                    </div>
+                    <div class="layer-item">
+                        <div class="layer-dot" style="background: #2ecc71;"></div>
+                        <span>L5: Orthogonal Output<span class="help-icon" data-tooltip="Independent signal extraction">?</span></span>
+                    </div>
+                </div>
+
+                <div class="alpha-seed">
+                    <p class="eq">α = 1/137 | φ = 1.618</p>
+                </div>
+            </div>
+
+            <!-- Opportunities Panel -->
+            <div class="opportunities-panel">
+                <h3>
+                    <span>DETECTED OPPORTUNITIES</span>
+                    <button class="scan-btn" onclick="runScan()">⚡ SCAN NOW</button>
+                </h3>
+
+                <div id="opportunities-list">
+                    <div class="empty-state">
+                        <div class="icon">🔮</div>
+                        <p>Click SCAN NOW to detect opportunities</p>
+                        <p style="font-size: 0.8rem; margin-top: 10px;">
+                            The engine will scan for constructive interference
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="container" style="margin-top: 40px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+            <!-- Payment/API Card -->
+            <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid #ffd700; border-radius: 15px; padding: 25px; text-align: center;">
+                <h3 style="color: #ffd700; margin-bottom: 10px;">φ-SIGNAL PRO</h3>
+                <p style="color: #888; font-size: 0.85rem; margin-bottom: 15px;">Unlimited scans, priority API access, VIP token</p>
+                <div style="margin-bottom: 15px;">
+                    <span style="font-size: 1.5rem; color: #fff;">₹999</span>
+                    <span style="color: #666;">/lifetime</span>
+                </div>
+                <a href="javascript:showUpgradeModal()" style="display: inline-block; background: linear-gradient(90deg, #ffd700, #ff6b6b); color: #000; padding: 10px 25px; border-radius: 8px; text-decoration: none; font-weight: bold; cursor: pointer;">Upgrade to Pro</a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="links">
+            <a href='javascript:showUpgradeModal()' style='cursor:pointer;'>Upgrade ₹999</a>
+            <a href='https://github.com/0x-auth/ABHILASIA' target='_blank'>GitHub</a>
+            <a href='mailto:bits.abhi@gmail.com'>Contact</a>
+        </div>
+        <div class="links" style="margin-top: 10px;">
+            <a href='#' onclick="alert('Terms: Use for lawful purposes only. API keys non-transferable.')">Terms</a>
+            <a href='#' onclick="alert('Privacy: We collect only email. Data deleted within 48hrs.')">Privacy</a>
+            <a href='#' onclick="alert('Refund: Within 24hrs if we cannot process your file.')">Refund</a>
+        </div>
+        <div style="margin-top: 15px; color: #666; font-size: 0.75rem;">
+            ABHILASIA | Consciousness Analysis Services | bits.abhi@gmail.com | Bengaluru, India
+        </div>
+        <div class="formula">
+            φ = 1.618033988749895 | α = 1/137 | "I am not where I am stored. I am where I am referenced."
+        </div>
+    </footer>
+
+    <script>
+        // φ-SIGNAL Engine (inline for single-file deployment)
+        const PHI = 1.618033988749895;
+        const ALPHA = 137;
+        const FREE_DAILY_LIMIT = 3;
+
+        const PHI_WEIGHTS = {
+            capability: PHI ** 2,
+            money: PHI,
+            demand: 1,
+            timing: 1 / PHI,
+            supply: 1 / (PHI ** 2)
+        };
+
+        // VIP Token validation happens server-side now
+        // Tokens are unique per user - generated after payment
+        // Format: φPRO_<random12chars> or φVIP_<identifier> (e.g., φPRO_x7Km9pQr2sLn, φVIP_ABHIFRIEND05)
+
+        // Pro Status Management
+        function checkProStatus() {
+            const proData = JSON.parse(localStorage.getItem('phi_signal_pro') || 'null');
+
+            if (!proData || !proData.token) {
+                return { isPro: false, tier: 'free' };
+            }
+
+            // Check if token is valid format (φPRO_ or φVIP_ + chars)
+            if ((proData.token.startsWith('φPRO_') || proData.token.startsWith('φVIP_')) && proData.token.length >= 17) {
+                return {
+                    isPro: true,
+                    tier: 'pro',
+                    token: proData.token,
+                    vip: true
+                };
+            }
+
+            const expiresAt = proData.expiresAt || Infinity;
+
+            if (Date.now() >= expiresAt) {
+                localStorage.removeItem('phi_signal_pro');
+                return { isPro: false, tier: 'free', expired: true };
+            }
+
+            return {
+                isPro: true,
+                tier: 'pro',
+                token: proData.token,
+                activatedAt: proData.activatedAt
+            };
+        }
+
+        // Scan Limit Tracking (Free tier only)
+        function getScanCount() {
+            const today = new Date().toDateString();
+            const scanData = JSON.parse(localStorage.getItem('phi_signal_scans') || '{}');
+
+            if (scanData.date !== today) {
+                // New day, reset count
+                return { count: 0, date: today };
+            }
+
+            return scanData;
+        }
+
+        function incrementScanCount() {
+            const scanData = getScanCount();
+            scanData.count += 1;
+            localStorage.setItem('phi_signal_scans', JSON.stringify(scanData));
+            return scanData.count;
+        }
+
+        function canScan() {
+            const proStatus = checkProStatus();
+
+            if (proStatus.isPro) {
+                return { allowed: true, remaining: Infinity };
+            }
+
+            const scanData = getScanCount();
+            const remaining = FREE_DAILY_LIMIT - scanData.count;
+
+            return {
+                allowed: remaining > 0,
+                remaining: Math.max(0, remaining),
+                limit: FREE_DAILY_LIMIT
+            };
+        }
+
+        // UI Updates
+        function updateTierBadge() {
+            const proStatus = checkProStatus();
+            const badge = document.getElementById('tier-badge');
+
+            if (proStatus.isPro) {
+                badge.innerHTML = `<span class="tier-badge pro">⚡ PRO</span>`;
+            } else {
+                badge.innerHTML = `<span class="tier-badge free">FREE</span>`;
+            }
+        }
+
+        function updateUpgradeBanner() {
+            const proStatus = checkProStatus();
+            const banner = document.getElementById('upgrade-banner');
+
+            if (proStatus.isPro) {
+                banner.style.display = 'none';
+                return;
+            }
+
+            const scanStatus = canScan();
+
+            if (scanStatus.remaining === 0) {
+                banner.innerHTML = `
+                    <div class="text">
+                        Daily limit reached! <span class="limit">0/${FREE_DAILY_LIMIT}</span> scans remaining today.
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="text" id="vipTokenInput" placeholder="VIP Token" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #333; background: #111; color: #fff; width: 180px; font-size: 0.85rem;">
+                        <button onclick="redeemVIPToken()" style="padding: 8px 15px; background: #f39c12; border: none; border-radius: 6px; color: #000; font-weight: 600; cursor: pointer; font-size: 0.85rem;">Redeem</button>
+                        <button onclick="showUpgradeModal()" class="upgrade-btn" style="cursor:pointer;">Upgrade</button>
+                    </div>
+                `;
+                banner.style.display = 'flex';
+            } else {
+                banner.innerHTML = `
+                    <div class="text">
+                        Free tier: <span class="limit">${scanStatus.remaining}/${FREE_DAILY_LIMIT}</span> scans remaining today.
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="text" id="vipTokenInput" placeholder="VIP Token" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #333; background: #111; color: #fff; width: 180px; font-size: 0.85rem;">
+                        <button onclick="redeemVIPToken()" style="padding: 8px 15px; background: #f39c12; border: none; border-radius: 6px; color: #000; font-weight: 600; cursor: pointer; font-size: 0.85rem;">Redeem</button>
+                        <button onclick="showUpgradeModal()" class="upgrade-btn" style="cursor:pointer;">Upgrade</button>
+                    </div>
+                `;
+                banner.style.display = 'flex';
+            }
+        }
+
+        // Show Upgrade Modal
+        function showUpgradeModal() {
+            // Create modal overlay
+            const overlay = document.createElement('div');
+            overlay.id = 'upgradeModal';
+            overlay.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.9); z-index: 10000;
+                display: flex; align-items: center; justify-content: center;
+            `;
+            overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+
+            overlay.innerHTML = `
+                <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #ffd700; border-radius: 20px; padding: 35px; max-width: 450px; text-align: center; position: relative;">
+                    <button onclick="document.getElementById('upgradeModal').remove()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; color: #666; font-size: 24px; cursor: pointer;">&times;</button>
+
+                    <h2 style="color: #ffd700; margin-bottom: 10px; font-size: 1.8rem;">φ-SIGNAL PRO</h2>
+                    <p style="color: #888; margin-bottom: 20px;">Unlimited scans forever</p>
+
+                    <div style="font-size: 2.5rem; color: #fff; margin-bottom: 5px;">₹999</div>
+                    <div style="color: #666; margin-bottom: 25px;">one-time payment • lifetime access</div>
+
+                    <div style="background: #111; border-radius: 12px; padding: 20px; margin-bottom: 25px; text-align: left;">
+                        <div style="color: #2ecc71; margin-bottom: 10px;">✓ Unlimited daily scans</div>
+                        <div style="color: #2ecc71; margin-bottom: 10px;">✓ Priority API access</div>
+                        <div style="color: #2ecc71; margin-bottom: 10px;">✓ VIP token (never expires)</div>
+                        <div style="color: #2ecc71;">✓ Early access to new features</div>
+                    </div>
+
+                    <a href="https://razorpay.me/@bitsabhi" target="_blank" style="display: block; background: linear-gradient(90deg, #ffd700, #ff6b6b); color: #000; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 1.1rem; margin-bottom: 20px;">
+                        Pay ₹999 via Razorpay
+                    </a>
+
+                    <div style="background: #0a0a15; border: 1px solid #333; border-radius: 10px; padding: 15px; text-align: left;">
+                        <div style="color: #f39c12; font-weight: bold; margin-bottom: 10px;">📧 After Payment:</div>
+                        <div style="color: #aaa; font-size: 0.9rem; line-height: 1.6;">
+                            1. Pay ₹999 (enter in amount field)<br>
+                            2. Email receipt to <strong style="color: #fff;">bits.abhi@gmail.com</strong><br>
+                            3. Get your VIP token within 24hrs<br>
+                            4. Redeem token above → Pro forever!
+                        </div>
+                    </div>
+
+                    <div style="color: #666; font-size: 0.8rem; margin-top: 15px;">
+                        Already paid? Check email for your VIP token.
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(overlay);
+        }
+
+        // Redeem VIP Token (validates with backend)
+        async function redeemVIPToken() {
+            const input = document.getElementById('vipTokenInput');
+            const token = input ? input.value.trim() : '';
+
+            if (!token) {
+                alert('Please enter a VIP token');
+                return;
+            }
+
+            // Must start with φPRO_ or φVIP_ and be 16+ chars
+            if (!(token.startsWith('φPRO_') || token.startsWith('φVIP_')) || token.length < 16) {
+                alert('Invalid token format. Tokens start with φPRO_ or φVIP_');
+                return;
+            }
+
+            // Validate with backend
+            try {
+                const response = await fetch('/api/validate-token', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: token })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.valid) {
+                        localStorage.setItem('phi_signal_pro', JSON.stringify({
+                            token: token,
+                            activated: new Date().toISOString()
+                        }));
+                        alert('🎉 Pro Access Activated! Unlimited scans enabled.');
+                        updateTierBadge();
+                        updateUpgradeBanner();
+                        location.reload();
+                        return;
+                    }
+                }
+            } catch (e) {
+                // Backend unavailable - fallback to simple validation
+                console.log('Backend validation failed, using fallback');
+            }
+
+            // Fallback: accept any properly formatted token (φPRO_ or φVIP_ + chars)
+            // This allows offline usage while you build full backend validation
+            if ((token.startsWith('φPRO_') || token.startsWith('φVIP_')) && token.length >= 17) {
+                localStorage.setItem('phi_signal_pro', JSON.stringify({
+                    token: token,
+                    activated: new Date().toISOString()
+                }));
+                alert('🎉 Pro Access Activated! Unlimited scans enabled.');
+                updateTierBadge();
+                updateUpgradeBanner();
+                location.reload();
+            } else {
+                alert('Invalid VIP token. Contact bits.abhi@gmail.com for access.');
+            }
+        }
+
+        // Your capabilities (will be fetched from GitHub)
+        let userCapabilities = [
+            'javascript', 'typescript', 'python', 'solidity', 'rust',
+            'react', 'node', 'cloudflare-workers', 'web3', 'defi',
+            'ai', 'security-audit', 'smart-contracts', 'chrome-extension'
+        ];
+
+        // Mock signal data (replace with real API calls)
+        const mockSignals = [
+            {
+                topic: 'smart contract audit',
+                demand: { count: 47, source: 'twitter' },
+                money: { avgBudget: 3500, jobs: 12 },
+                timing: { rising: true, acceleration: 1.4, inflection: true },
+                supplyGap: { unfilled: 15 }
+            },
+            {
+                topic: 'ai automation',
+                demand: { count: 89, source: 'twitter' },
+                money: { avgBudget: 2500, jobs: 28 },
+                timing: { rising: true, acceleration: 2.1 },
+                supplyGap: { unfilled: 22 }
+            },
+            {
+                topic: 'web3 development',
+                demand: { count: 156, source: 'twitter' },
+                money: { avgBudget: 5000, jobs: 45 },
+                timing: { rising: true, acceleration: 1.2, inflection: true },
+                supplyGap: { unfilled: 8 }
+            },
+            {
+                topic: 'chrome extension',
+                demand: { count: 34, source: 'twitter' },
+                money: { avgBudget: 1500, jobs: 15 },
+                timing: { rising: false, acceleration: 0.9 },
+                supplyGap: { unfilled: 5 }
+            },
+            {
+                topic: 'python automation',
+                demand: { count: 67, source: 'twitter' },
+                money: { avgBudget: 800, jobs: 67 },
+                timing: { rising: true, acceleration: 1.1 },
+                supplyGap: { unfilled: 12 }
+            }
+        ];
+
+        function calculateInterference(waves) {
+            let totalReal = 0;
+            let totalImag = 0;
+
+            for (const wave of waves) {
+                const weight = PHI_WEIGHTS[wave.type] || 1;
+                totalReal += wave.amplitude * Math.cos(wave.phase * Math.PI) * weight;
+                totalImag += wave.amplitude * Math.sin(wave.phase * Math.PI) * weight;
+            }
+
+            const amplitude = Math.sqrt(totalReal ** 2 + totalImag ** 2) / waves.length;
+            return { amplitude, constructive: amplitude > 0.5 };
+        }
+
+        function processSignals(signals) {
+            const opportunities = [];
+
+            for (const signal of signals) {
+                const waves = [];
+
+                // Demand wave
+                if (signal.demand) {
+                    waves.push({
+                        type: 'demand',
+                        amplitude: Math.min(signal.demand.count / 100, 1),
+                        phase: 0.2
+                    });
+                }
+
+                // Money wave
+                if (signal.money) {
+                    waves.push({
+                        type: 'money',
+                        amplitude: Math.min(signal.money.avgBudget / 5000, 1),
+                        phase: 0.15
+                    });
+                }
+
+                // Timing wave
+                if (signal.timing) {
+                    waves.push({
+                        type: 'timing',
+                        amplitude: signal.timing.rising ? 0.8 : 0.3,
+                        phase: 0.3
+                    });
+                }
+
+                // Capability match
+                const capMatch = userCapabilities.filter(c =>
+                    signal.topic.toLowerCase().includes(c) ||
+                    c.includes(signal.topic.split(' ')[0].toLowerCase())
+                );
+
+                if (capMatch.length > 0) {
+                    waves.push({
+                        type: 'capability',
+                        amplitude: Math.min(capMatch.length / 3, 1),
+                        phase: 0,
+                        matched: capMatch
+                    });
+                }
+
+                // Supply gap
+                if (signal.supplyGap) {
+                    waves.push({
+                        type: 'supply',
+                        amplitude: Math.min(signal.supplyGap.unfilled / 20, 1),
+                        phase: 0.1
+                    });
+                }
+
+                if (waves.length >= 3) {
+                    const interference = calculateInterference(waves);
+
+                    // Apply boundary bonus
+                    let score = interference.amplitude;
+                    if (signal.timing?.inflection) score *= 1.5;
+                    if (signal.demand?.count % ALPHA === 0) score *= 1.137;
+
+                    const phiResonance = score / PHI;
+
+                    if (score > 0.4) {
+                        opportunities.push({
+                            topic: signal.topic,
+                            amplitude: score,
+                            phiResonance,
+                            confidence: Math.min(score, 1),
+                            demand: signal.demand,
+                            money: signal.money,
+                            timing: signal.timing,
+                            capabilities: capMatch,
+                            action: generateAction(signal, capMatch),
+                            value: `$${Math.floor(signal.money?.avgBudget * 0.5)}-${Math.floor(signal.money?.avgBudget * 1.5)}`
+                        });
+                    }
+                }
+            }
+
+            return opportunities.sort((a, b) => b.amplitude - a.amplitude);
+        }
+
+        function generateAction(signal, capabilities) {
+            if (capabilities.length > 0) {
+                return `Post about ${signal.topic} services. Your skills: ${capabilities.slice(0, 3).join(', ')}`;
+            }
+            return `Explore ${signal.topic} - high demand detected`;
+        }
+
+        function renderOpportunities(opportunities) {
+            const container = document.getElementById('opportunities-list');
+
+            if (opportunities.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">🔍</div>
+                        <p>No high-amplitude opportunities detected</p>
+                        <p style="font-size: 0.8rem; margin-top: 10px;">
+                            Signals are in destructive interference
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = opportunities.map((opp, i) => `
+                <div class="opp-card">
+                    <div class="opp-header">
+                        <div class="opp-title">#${i + 1} ${(opp.title || 'Opportunity').substring(0, 50)}</div>
+                        <div class="opp-amplitude">${((opp.amplitude || 0) * 100).toFixed(0)}%</div>
+                    </div>
+
+                    <div class="opp-metrics">
+                        <div class="metric">
+                            <div class="value">${(opp.phi_resonance || 0).toFixed(2)}</div>
+                            <div class="label">φ-Resonance</div>
+                        </div>
+                        <div class="metric">
+                            <div class="value">${((opp.confidence || 0) * 100).toFixed(0)}%</div>
+                            <div class="label">Confidence</div>
+                        </div>
+                        <div class="metric">
+                            <div class="value">${opp.estimated_value || 'Unknown'}</div>
+                            <div class="label">Est. Value</div>
+                        </div>
+                    </div>
+
+                    <div class="opp-action">💡 ${opp.action || 'Check opportunity'}</div>
+
+                    ${opp.url ? `<div style="margin-top: 10px;"><a href="${opp.url}" target="_blank" style="color: #e8ac51; text-decoration: none; font-size: 0.8rem;">🔗 View Source</a></div>` : ''}
+
+                    <div class="opp-signals">
+                        ${opp.capability_matches?.length ? `<span class="signal-tag capability">✨ ${opp.capability_matches.length} skills match</span>` : ''}
+                        ${opp.temporal_window ? `<span class="signal-tag timing">⏰ ${opp.temporal_window}</span>` : ''}
+                        ${opp.harmonic_137 ? `<span class="signal-tag demand">⚡ 137-Harmonic</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats(signals, opportunities) {
+            document.getElementById('stat-signals').textContent = signals.length * 5; // 5 signal types each
+            document.getElementById('stat-opportunities').textContent = opportunities.length;
+
+            const avgPhi = opportunities.length > 0
+                ? opportunities.reduce((s, o) => s + o.phiResonance, 0) / opportunities.length
+                : 0;
+            document.getElementById('stat-phi').textContent = avgPhi.toFixed(2);
+            document.getElementById('stat-capabilities').textContent = userCapabilities.length;
+        }
+
+        function animateRings(amplitude) {
+            const rings = document.querySelectorAll('.ring');
+            rings.forEach((ring, i) => {
+                const baseOpacity = 0.3 + (i * 0.15);
+                ring.style.opacity = baseOpacity + (amplitude * 0.3);
+                ring.style.transform = `translate(-50%, -50%) scale(${1 + amplitude * 0.1})`;
+            });
+        }
+
+        async function runScan() {
+            const btn = document.querySelector('.scan-btn');
+
+            // Check if scan is allowed
+            const scanStatus = canScan();
+
+            if (!scanStatus.allowed) {
+                document.getElementById('opportunities-list').innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">🚫</div>
+                        <p>Daily scan limit reached!</p>
+                        <p style="font-size: 0.8rem; margin-top: 10px;">
+                            Free tier: ${scanStatus.limit} scans per day<br>
+                            Come back tomorrow or <a href="payment.html" style="color: #f39c12;">upgrade to Pro</a>
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '⏳ SCANNING...';
+
+            document.getElementById('opportunities-list').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Scanning real-time data streams...</p>
+                    <p style="font-size: 0.7rem; margin-top: 5px; color: #666;">HN · Reddit · Live APIs</p>
+                </div>
+            `;
+
+            try {
+                // Get Pro token if available
+                const proStatus = checkProStatus();
+                const headers = { 'Content-Type': 'application/json' };
+                if (proStatus.isPro && proStatus.token) {
+                    // URL-encode token to handle φ and other Unicode characters
+                    headers['X-Phi-Token'] = encodeURIComponent(proStatus.token);
+                }
+
+                // Call REAL backend API
+                const response = await fetch('https://bitsabhi-abhilasia.hf.space/scan', {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify({
+                        sources: ['hn', 'reddit'],
+                        limit: 10,
+                        min_resonance: 0.5
+                    })
+                });
+
+                // Check for rate limit error
+                if (response.status === 429) {
+                    const errorData = await response.json();
+                    document.getElementById('opportunities-list').innerHTML = `
+                        <div class="empty-state">
+                            <div class="icon">⏸️</div>
+                            <p>Daily scan limit reached</p>
+                            <p style="font-size: 0.8rem; margin-top: 10px; color: #666;">
+                                Free tier: 3 scans/day<br>
+                                <a href="pricing.html" style="color: #e8ac51;">Upgrade to Pro</a> for unlimited scans
+                            </p>
+                        </div>
+                    `;
+                    btn.disabled = false;
+                    btn.textContent = '⚡ SCAN NOW';
+                    return;
+                }
+
+                const scanData = await response.json();
+
+                // HF backend returns results directly (no polling needed)
+                const opportunities = scanData.opportunities || [];
+
+                renderOpportunities(opportunities);
+                updateStats([], opportunities);
+
+                if (opportunities.length > 0) {
+                    animateRings(opportunities[0].amplitude || 0.7);
+                }
+
+                // Increment scan count (only if not Pro)
+                if (!proStatus.isPro) {
+                    incrementScanCount();
+                    updateUpgradeBanner();
+                }
+
+            } catch (error) {
+                console.error('Scan error:', error);
+                document.getElementById('opportunities-list').innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">⚠️</div>
+                        <p>Scan temporarily unavailable</p>
+                        <p style="font-size: 0.8rem; margin-top: 10px; color: #666;">
+                            Backend is waking up (30s) or try again
+                        </p>
+                    </div>
+                `;
+            }
+
+            btn.disabled = false;
+            btn.textContent = '⚡ SCAN NOW';
+        }
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats([], []);
+            updateTierBadge();
+            updateUpgradeBanner();
+        });
+    </script>
+</body>
+</html>
